@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@nikawasr</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #080c1a;
+      color: #888;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url('https://z-cdn-media.chatglm.cn/files/025babfd-d199-4bfb-9d24-bf02504227eb.png?auth_key=1877867250-fdd01d6cc41a42b3b2c8ea4ff6efc630-0-c7cdb695021016209a3958c3b353bc63');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.02;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 128px 128px;
+    }
+
+    /* Sakura Petals */
+    .petal {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { opacity: 0; transform: translateY(0) rotate(0deg) translateX(0); }
+      10% { opacity: 0.7; }
+      90% { opacity: 0.4; }
+      100% { opacity: 0; transform: translateY(100vh) rotate(720deg) translateX(80px); }
+    }
+
+    .card-frame {
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      background: #1E212B;
+      padding: 2.75rem 2.5rem;
+    }
+
+    .card-frame::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 9px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.07) 0%, transparent 35%, transparent 65%, rgba(255,255,255,0.02) 100%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    @keyframes animationIn {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .anim-in { animation: animationIn 0.6s ease-out both; }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.28s; }
+    .d5 { animation-delay: 0.36s; }
+    .d6 { animation-delay: 0.44s; }
+    .d7 { animation-delay: 0.52s; }
+    .d8 { animation-delay: 0.6s; }
+    .d9 { animation-delay: 0.68s; }
+    .d10 { animation-delay: 0.76s; }
+    .d11 { animation-delay: 0.84s; }
+    .d12 { animation-delay: 0.92s; }
+
+    .main-image {
+      width: 100%;
+      border-radius: 4px;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.4s ease;
+    }
+    .main-image:hover { opacity: 0.88; }
+
+    .pfp-mini {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .micro {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #B4ADAD;
+    }
+
+    .meta-text {
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      color: #D4D2D9;
+      text-transform: uppercase;
+    }
+
+    .primary-btn {
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #D4D2D9;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .primary-btn iconify-icon {
+      opacity: 0.9;
+      transition: opacity 0.3s ease;
+      flex-shrink: 0;
+    }
+    .primary-btn:hover {
+      color: #f0ecec;
+      border-color: rgba(255,255,255,0.1);
+    }
+    .primary-btn:hover iconify-icon { opacity: 1; }
+
+    .nav-link {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #D4D2D9;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-link .left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .nav-link iconify-icon {
+      opacity: 0.7;
+      transition: opacity 0.3s ease;
+      flex-shrink: 0;
+    }
+    .nav-link .handle {
+      font-size: 0.7rem;
+      color: #B4ADAD;
+      letter-spacing: 0.03em;
+      text-transform: none;
+      transition: color 0.3s ease;
+    }
+    .nav-link:hover {
+      color: #f0ecec;
+      border-color: rgba(255,255,255,0.09);
+    }
+    .nav-link:hover iconify-icon { opacity: 1; }
+    .nav-link:hover .handle { color: #d4d2d9; }
+
+    .section-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #FFB3B3;
+      margin-bottom: 0.4rem;
+      font-weight: 500;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .status-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #5a7aaa;
+      box-shadow: 0 0 8px rgba(80,120,200,0.4);
+    }
+
+    ::selection {
+      background: rgba(255,180,180,0.15);
+      color: #ffe0e0;
+    }
+
+    ::-webkit-scrollbar { width: 2px; }
+    ::-webkit-scrollbar-track { background: #080c1a; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); }
+  </style>
+</head>
+<body>
+
+  <!-- Petals Container -->
+  <div id="petals-container"></div>
+
+  <main class="relative z-10 flex flex-col items-center px-4 py-8">
+
+    <div class="w-full max-w-[660px] flex flex-col items-center">
+
+      <div class="card-frame w-full flex flex-col items-center">
+
+        <!-- Top bar -->
+        <div class="anim-in d1 w-full flex items-center justify-between mb-5 px-0.5">
+          <div class="flex items-center gap-3">
+            <img src="https://z-cdn-media.chatglm.cn/files/36d772c5-77e1-4877-af9d-8dcdc59018c6.jpg?auth_key=1877856219-382e6b9770f94151970a5d1de7d4f7e7-0-daa253cf8d427c06aa896e0002b9b9db" alt="" class="pfp-mini" />
+            <span class="meta-text">@nikawasr</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="status-dot"></div>
+            <span class="micro">online</span>
+          </div>
+        </div>
+
+        <!-- Main image -->
+        <div class="anim-in d2 w-full mb-4">
+          <img src="https://z-cdn-media.chatglm.cn/files/36d772c5-77e1-4877-af9d-8dcdc59018c6.jpg?auth_key=1877856219-382e6b9770f94151970a5d1de7d4f7e7-0-daa253cf8d427c06aa896e0002b9b9db" alt="@nikawasr" class="main-image" />
+        </div>
+
+        <!-- Stats -->
+        <div class="anim-in d3 w-full flex items-center justify-between mb-5 px-0.5">
+          <span class="micro">2025</span>
+          <span class="micro">12k</span>
+        </div>
+
+        <div class="anim-in d3 divider mb-5"></div>
+
+        <!-- Platforms -->
+        <div class="anim-in d4 w-full mb-5">
+          <div class="section-label px-0.5">Platforms</div>
+
+          <a href="https://www.youtube.com/@nikawasr" target="_blank" rel="noopener" class="primary-btn">
+            <iconify-icon icon="ri:youtube-fill" width="16" style="color:#ff4444;"></iconify-icon>
+            YouTube
+          </a>
+          <a href="https://www.twitch.tv/nikawasr" target="_blank" rel="noopener" class="primary-btn">
+            <iconify-icon icon="ri:twitch-fill" width="16" style="color:#a478ff;"></iconify-icon>
+            Twitch
+          </a>
+          <a href="https://discord.gg/PYwUAmKe" target="_blank" rel="noopener" class="primary-btn">
+            <iconify-icon icon="ri:discord-fill" width="16" style="color:#7b8cfc;"></iconify-icon>
+            Discord
+          </a>
+        </div>
+
+        <div class="anim-in d5 divider mb-5"></div>
+
+        <!-- Navigation -->
+        <div class="anim-in d6 w-full mb-5">
+          <div class="section-label px-0.5">Navigation</div>
+
+          <a href="https://www.instagram.com/nikawa_aep/" target="_blank" rel="noopener" class="nav-link anim-in d6">
+            <div class="left">
+              <iconify-icon icon="ri:instagram-line" width="15" style="color:#e1306c;"></iconify-icon>
+              Instagram
+            </div>
+            <span class="handle">@nikawa_aep</span>
+          </a>
+
+          <a href="https://x.com/NikawaSr" target="_blank" rel="noopener" class="nav-link anim-in d7">
+            <div class="left">
+              <iconify-icon icon="ri:twitter-x-line" width="14" style="color:#c8cdd4;"></iconify-icon>
+              Twitter
+            </div>
+            <span class="handle">@NikawaSr</span>
+          </a>
+
+          <a href="https://www.tiktok.com/@nikawasr" target="_blank" rel="noopener" class="nav-link anim-in d8">
+            <div class="left">
+              <iconify-icon icon="ri:tiktok-line" width="15" style="color:#ff6e8a;"></iconify-icon>
+              TikTok
+            </div>
+            <span class="handle">@nikawasr</span>
+          </a>
+
+          <a href="https://open.spotify.com/user/312xf57lnnnuq5rxrztabpwt2qoe?si=d4da7c45bd1c4021" target="_blank" rel="noopener" class="nav-link anim-in d8">
+            <div class="left">
+              <iconify-icon icon="ri:spotify-line" width="15" style="color:#1db954;"></iconify-icon>
+              Spotify
+            </div>
+            <span class="handle">playlists</span>
+          </a>
+
+          <a href="https://soundcloud.com/nikawa-sr" target="_blank" rel="noopener" class="nav-link anim-in d9">
+            <div class="left">
+              <iconify-icon icon="ri:soundcloud-line" width="15" style="color:#ff7b42;"></iconify-icon>
+              SoundCloud
+            </div>
+            <span class="handle">nikawa-sr</span>
+          </a>
+
+          <a href="https://steamcommunity.com/profiles/76561199864648236/" target="_blank" rel="noopener" class="nav-link anim-in d9">
+            <div class="left">
+              <iconify-icon icon="ri:steam-line" width="15" style="color:#5c7eaa;"></iconify-icon>
+              Steam
+            </div>
+            <span class="handle">profile</span>
+          </a>
+
+          <a href="https://pin.it/70jM3OZGU" target="_blank" rel="noopener" class="nav-link anim-in d10">
+            <div class="left">
+              <iconify-icon icon="ri:pinterest-line" width="15" style="color:#e8543e;"></iconify-icon>
+              Pinterest
+            </div>
+            <span class="handle">boards</span>
+          </a>
+
+          <a href="https://github.com/nikawasr246-design" target="_blank" rel="noopener" class="nav-link anim-in d10">
+            <div class="left">
+              <iconify-icon icon="ri:github-line" width="15" style="color:#b0b8cc;"></iconify-icon>
+              GitHub
+            </div>
+            <span class="handle">design</span>
+          </a>
+
+        </div>
+
+        <div class="anim-in d11 divider mb-4"></div>
+
+        <!-- Footer -->
+        <div class="anim-in d12 w-full flex items-center justify-between px-0.5">
+          <span class="micro" style="color:#B4ADAD;">© 2025</span>
+          <span class="micro" style="color:#B4ADAD;">nikawasr</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+    const petalsContainer = document.getElementById('petals-container');
+    const petalColors = ['#f9a8d4', '#f472b6', '#c084fc', '#e9d5ff', '#fda4af', '#fbb6ce', '#d8b4fe'];
+
+    function createPetal() {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      const size = Math.random() * 8 + 5;
+      const left = Math.random() * 100;
+      const duration = Math.random() * 8 + 8;
+      const delay = Math.random() * 5;
+      const color = petalColors[Math.floor(Math.random() * petalColors.length)];
+
+      petal.style.cssText = `
+        left: ${left}%;
+        width: ${size}px;
+        height: ${size}px;
+        background: ${color};
+        border-radius: 50% 0 50% 0;
+        animation-duration: ${duration}s;
+        animation-delay: ${delay}s;
+        filter: blur(${Math.random() > 0.5 ? 1 : 0}px);
+      `;
+      petalsContainer.appendChild(petal);
+
+      setTimeout(() => {
+        petal.remove();
+      }, (duration + delay) * 1000);
+    }
+
+    for (let i = 0; i < 15; i++) createPetal();
+    setInterval(() => createPetal(), 1200);
+  </script>
+</body>
+</html>
